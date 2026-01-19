@@ -3,17 +3,21 @@
 
 import * as React from "react";
 import { ChakraProvider } from "@chakra-ui/react";
-import { ThemeProvider as NextThemesProvider, ThemeProviderProps } from "next-themes";
+import { ThemeProvider as NextThemesProvider } from "next-themes";
+import { ThirdwebProvider } from "@thirdweb-dev/react";
 
 export interface ProvidersProps {
-	children: React.ReactNode;
-	themeProps?: ThemeProviderProps;
+  children: React.ReactNode;
 }
 
-export function Providers({ children, themeProps }: ProvidersProps) {
-	return (
-		<NextThemesProvider defaultTheme="light" {...themeProps}>
-			<ChakraProvider>{children}</ChakraProvider>
-		</NextThemesProvider>
-	);
+export function Providers({ children }: ProvidersProps) {
+  return (
+    <ThirdwebProvider clientId={process.env.NEXT_PUBLIC_THIRDWEB_CLIENT_ID}>
+      <NextThemesProvider defaultTheme="light">
+        <ChakraProvider>
+          {children}
+        </ChakraProvider>
+      </NextThemesProvider>
+    </ThirdwebProvider>
+  );
 }

@@ -792,5 +792,18 @@ export const abi = [
     ],
     "stateMutability": "view",
     "type": "function"
-  }
+  },
+  {
+  "inputs": [
+    {
+      "internalType": "address",
+      "name": "_member",
+      "type": "address"
+    }
+  ],
+  "name": "removeMember",
+  "outputs": [],
+  "stateMutability": "nonpayable",
+  "type": "function"
+}
 ]

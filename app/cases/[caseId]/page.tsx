@@ -2,6 +2,7 @@
 import { Colors } from "chart.js";
 import { useEffect, useState, useRef } from "react";
 import { AiOutlineCheckCircle } from "react-icons/ai";
+import type { ChartOptions } from "chart.js";
 import {
   Box,
   Heading,
@@ -295,7 +296,46 @@ export default function CaseDetails({ params }) {
       )
     );
   };
+const GATEWAYS = [
+  "https://gateway.thirdweb.com/ipfs/",
+  "https://cloudflare-ipfs.com/ipfs/",
+  "https://dweb.link/ipfs/",
+  "https://ipfs.io/ipfs/",
+];
 
+const downloadEvidence = async (ipfsUrl: string) => {
+  const cid = ipfsUrl.split("/ipfs/")[1];
+  if (!cid) {
+    alert("Invalid IPFS URL");
+    return;
+  }
+
+  for (const gateway of GATEWAYS) {
+    try {
+      const url = gateway + cid;
+      const response = await fetch(url, { cache: "no-store" });
+
+      if (!response.ok) continue;
+
+      const blob = await response.blob();
+      const objectUrl = URL.createObjectURL(blob);
+
+      const link = document.createElement("a");
+      link.href = objectUrl;
+      link.download = cid;
+      document.body.appendChild(link);
+      link.click();
+
+      document.body.removeChild(link);
+      URL.revokeObjectURL(objectUrl);
+      return; // ✅ SUCCESS
+    } catch (err) {
+      console.warn(`Gateway failed: ${gateway}`, err);
+    }
+  }
+
+  alert("All IPFS gateways failed. Try again later.");
+};
   // Fetch the audit trail for a given evidence.
   const fetchAuditTrail = async (evidenceId) => {
     try {
@@ -785,39 +825,53 @@ Timestamp: ${new Date(evidence.timestamp * 1000).toLocaleString()}`
       },
     ],
   };
-  const bubbleOptions = {
-    responsive: true,
-    maintainAspectRatio: false,
-    scales: {
-      x: {
-        type: "timeseries", // Chart.js v4 expects 'timeseries' for time-based charts
-        time: { unit: "day" },
-        title: { display: true, text: "Date" },
+  const bubbleOptions: ChartOptions<"bubble"> = {
+  responsive: true,
+  maintainAspectRatio: false,
+  scales: {
+    x: {
+      type: "timeseries", // ✅ now correctly typed
+      time: {
+        unit: "day",
       },
-      y: { display: false },
+      title: {
+        display: true,
+        text: "Date",
+      },
     },
-    plugins: {
-      colors: { forceOverride: true },
-      tooltip: {
-        callbacks: {
-          label: function (context) {
-            const dataPoint = context.raw;
-            if (dataPoint.type === "caseRegistered") {
-              return [dataPoint.label, `Date: ${new Date(dataPoint.x).toLocaleString()}`];
-            }
+    y: {
+      display: false,
+    },
+  },
+  plugins: {
+    colors: {
+      forceOverride: true,
+    },
+    tooltip: {
+      callbacks: {
+        label: (context: any) => {
+          const dataPoint: any = context.raw;
+          if (dataPoint.type === "caseRegistered") {
             return [
               dataPoint.label,
-              `Description: ${dataPoint.description}`,
-              `Officer: ${dataPoint.officerName}`,
-              `Location: ${dataPoint.location}`,
               `Date: ${new Date(dataPoint.x).toLocaleString()}`,
             ];
-          },
+          }
+          return [
+            dataPoint.label,
+            `Description: ${dataPoint.description}`,
+            `Officer: ${dataPoint.officerName}`,
+            `Location: ${dataPoint.location}`,
+            `Date: ${new Date(dataPoint.x).toLocaleString()}`,
+          ];
         },
       },
-      legend: { display: true },
     },
-  };
+    legend: {
+      display: true,
+    },
+  },
+};
 
   // Function to get current location for custody transfer
   const getCurrentLocationForCustody = () => {
@@ -1088,17 +1142,13 @@ Timestamp: ${new Date(evidence.timestamp * 1000).toLocaleString()}`
                       (evidence.owner &&
                         evidence.owner.toLowerCase() ===
                         currentUserAddress)) && (
-                      <Button
-                        as="a"
-                        href={evidence.fileHash}
-                        download
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        colorScheme="teal"
-                        size={["sm", "md"]}
-                      >
-                        Download Evidence
-                      </Button>
+                        <Button
+                          colorScheme="teal"
+                          size={["sm", "md"]}
+                          onClick={() => downloadEvidence(evidence.fileHash)}
+                        >
+                          Download Evidence
+                        </Button>
                     )
                   }
                 </HStack>
@@ -1157,7 +1207,7 @@ Timestamp: ${new Date(evidence.timestamp * 1000).toLocaleString()}`
               <FormLabel>Upload Evidence File</FormLabel>
               <Input
                 type="file"
-                accept=""
+                accept="image/*,application/pdf,video/*"
                 onChange={(e) =>
                   setFile(e.target.files ? Array.from(e.target.files) : [])
                 }

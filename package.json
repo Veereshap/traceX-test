@@ -36,11 +36,11 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "date-fns": "^4.1.0",
+    "dotenv": "^17.2.3",
     "emailjs-com": "^3.2.0",
     "encoding": "^0.1.13",
     "eslint": "8.48.0",
     "eslint-config-next": "14.1.4",
-    "ethers": "5.7.2",
     "firebase": "^11.9.0",
     "framer-motion": "^12.4.7",
     "html2canvas": "^1.4.1",
@@ -69,5 +69,10 @@
     "typescript": "5.0.4",
     "viem": "^1.21.4",
     "wagmi": "^1.4.13"
+  },
+  "devDependencies": {
+    "@nomiclabs/hardhat-ethers": "^2.2.3",
+    "ethers": "^5.8.0",
+    "hardhat": "^2.22.3"
   }
 }

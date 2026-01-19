@@ -34,6 +34,7 @@ import {
     addMember,
     changeRole,
     getRole,
+    removeMember,
 } from "@/utils/helpers";
 
 export default function AdminPage() {
@@ -175,6 +176,60 @@ export default function AdminPage() {
             });
         }
     };
+    const handleRemoveMember = async (member: any) => {
+    if (!member?.address) return;
+
+    try {
+        // 🔐 STEP 3.1: prevent deleting admin
+        const role = await getRole(member.address);
+
+        // Assuming Role.Admin === 0 (adjust if your enum differs)
+        if (role === 0) {
+            toast({
+                title: "Action blocked",
+                description: "Admin accounts cannot be removed.",
+                status: "warning",
+                duration: 5000,
+                isClosable: true,
+            });
+            return;
+        }
+
+        // 🔥 STEP 3.2: call smart contract
+        const response = await removeMember(member.address);
+
+        if (response.status) {
+            toast({
+                title: "Member removed successfully.",
+                status: "success",
+                duration: 5000,
+                isClosable: true,
+            });
+
+            // 🔄 STEP 3.3: update UI state
+            setMembers((prev) =>
+                prev.filter((m) => m.address !== member.address)
+            );
+        } else {
+            toast({
+                title: "Failed to remove member.",
+                description: response.error || "Unknown error",
+                status: "error",
+                duration: 5000,
+                isClosable: true,
+            });
+        }
+    } catch (err: any) {
+        console.error(err);
+        toast({
+            title: "Transaction failed",
+            description: err.message || "Error occurred",
+            status: "error",
+            duration: 5000,
+            isClosable: true,
+        });
+    }
+};
 
     if (loading) {
         return (
@@ -255,13 +310,21 @@ export default function AdminPage() {
                             <Td>{member.address}</Td>
                             <Td>{member.name}</Td>
                             <Td>{member.role === 1 ? 'Admin' : member.role === 2 ? 'Collector' : 'Analyst'}</Td>
-                            <Td>
+                            <Td display="flex" gap={2}>
                                 <Button
                                     colorScheme="blue"
                                     size="sm"
                                     onClick={() => handleOpenChangeRoleModal(member)}
                                 >
                                     Change Role
+                                </Button>
+
+                                <Button
+                                    colorScheme="red"
+                                    size="sm"
+                                    onClick={() => handleRemoveMember(member)}
+                                >
+                                    Remove
                                 </Button>
                             </Td>
                         </Tr>

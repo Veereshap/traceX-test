@@ -59,6 +59,7 @@ contract SecurexPrivateV2 {
 
     event MemberAdded(address indexed member, string name, Role role);
     event RoleChanged(address indexed member, Role newRole);
+    event MemberRemoved(address indexed member);
 
     event CaseRegistered(
         string courtId,
@@ -154,6 +155,35 @@ contract SecurexPrivateV2 {
         roles[_member] = _newRole;
         emit RoleChanged(_member, _newRole);
     }
+
+
+
+
+     // ✅ NEW FUNCTION — THIS IS WHAT YOU WERE MISSING
+    function removeMember(address _member) external onlyAdmin {
+        require(roles[_member] != Role.None, "Member not found");
+        require(_member != msg.sender, "Admin cannot remove self");
+
+        // Remove from mapping
+        delete roles[_member];
+        delete names[_member];
+
+        // Remove from array
+        uint256 len = members.length;
+        for (uint256 i = 0; i < len; i++) {
+            if (members[i] == _member) {
+                members[i] = members[len - 1];
+                members.pop();
+                break;
+            }
+        }
+
+        emit MemberRemoved(_member);
+    }
+
+
+
+
 
     // Function to get all members
     function getAllMembers()

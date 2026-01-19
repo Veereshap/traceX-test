@@ -18,6 +18,25 @@ export const getAdmin = async () => {
     throw e;
   }
 };
+/**
+ * Remove a member from the contract (Admin only).
+ */
+export const removeMember = async (memberAddress: string) => {
+  try {
+    if (!ethereumService.contract) {
+      await ethereumService.initialize();
+    }
+
+    const contract = ethereumService.contract!;
+    const tx = await contract.removeMember(memberAddress);
+    await tx.wait();
+
+    return { status: true };
+  } catch (err: any) {
+    console.error("removeMember error:", err);
+    return { status: false, error: err.message };
+  }
+};
 
 /**
  * Get the role of the specified address.
@@ -610,6 +629,13 @@ export const getPendingApprovalForEvidence = async (evidenceId: number, currentU
 /**
  * Convert IPFS URI to a usable HTTP URL.
  */
-export function convertIPFSUriToUrl(uri: string) {
-  return uri.includes("ipfs://") ? uri.replace("ipfs://", "https://ipfs.io/ipfs/") : uri;
-}
+export const convertIPFSUriToUrl = (uri: string): string => {
+  if (!uri) return "";
+
+  if (uri.startsWith("ipfs://")) {
+    const cid = uri.replace("ipfs://", "");
+    return `https://gateway.thirdweb.com/ipfs/${cid}`;
+  }
+
+  return uri;
+};

@@ -15,9 +15,9 @@ import {
 import emailjs from "emailjs-com";
 import { Info } from 'lucide-react';
 
-const SERVICE_ID = "service_7ilxxbb";
-const TEMPLATE_ID = "template_66q3yxh";
-const PUBLIC_KEY = "mPlu9eTj12MMkDrw7";
+const SERVICE_ID = "service_9dsg60k";
+const TEMPLATE_ID = "template_zdt59kt";
+const PUBLIC_KEY = "AgHWZCrDMSIZ-7NIM";
 
 export default function CasesViewer() {
     const [cases, setCases] = useState([]);

@@ -30,7 +30,7 @@ import { ethereumService } from '@/utils/ethereumService';
 const { chains, publicClient } = configureChains(
   [sepolia],
   [
-    alchemyProvider({ apiKey: process.env.ALCHEMY_ID as string }),
+    alchemyProvider({ apiKey: process.env.NEXT_PUBLIC_ALCHEMY_ID as string }),
     publicProvider(),
   ]
 );
@@ -103,9 +103,7 @@ export default function RootLayout({
       >
         <WagmiConfig config={wagmiConfig}>
           <RainbowKitProvider chains={chains} theme={rainbowLightTheme()}>
-            <ThirdwebProvider
-              clientId={process.env.THIRDWEB_CLIENT_ID as string}
-            >
+            <ThirdwebProvider clientId={process.env.NEXT_PUBLIC_THIRDWEB_CLIENT_ID as string}>
               <Providers>
                 <ChatbotProvider>
                 <div className="flex flex-col min-h-screen bg-white">
