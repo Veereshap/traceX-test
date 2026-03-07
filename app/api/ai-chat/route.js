@@ -25,7 +25,7 @@ export async function POST(req) {
     const llm = new ChatGoogleGenerativeAI({
       model: "gemini-2.0-flash",
       temperature: 0.5,
-      apiKey: process.env.NEXT_PUBLIC_GOOGLE_API_KEY,
+      apiKey: process.env.GOOGLE_API_KEY,
     });
 
     // Invoke the model with the combined prompt

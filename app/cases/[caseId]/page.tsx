@@ -58,7 +58,7 @@ import {
 import "chartjs-adapter-date-fns";
 import jsPDF from "jspdf";
 import { useStorageUpload } from "@thirdweb-dev/react";
-import { ChatGoogleGenerativeAI } from "@langchain/google-genai";
+//import { ChatGoogleGenerativeAI } from "@langchain/google-genai";
 import dynamic from "next/dynamic";
 import AuditTrailRouteMap from "@/components/AuditTrailRouteMap";
 
@@ -178,7 +178,7 @@ export default function CaseDetails({ params }) {
         }
         const editAccess = await isCollectorOrAdmin();
         setCanEdit(editAccess);
-        const custodyAccess = await isAtLeastAnalyst(); // allow analysts for custody transfer
+        const custodyAccess = await isCollectorOrAdmin();
         setCanUpdateCustody(custodyAccess);
         setFilteredEvidences([]);
         const caseResponse = await getCaseById(caseId);
@@ -368,66 +368,73 @@ const downloadEvidence = async (ipfsUrl: string) => {
   };
 
   // Generate AI report.
-  const generateAIReport = async () => {
-    try {
-      onReportOpen();
-      const prompt = `Instructions:
+const generateAIReport = async () => {
+  try {
+    onReportOpen();
+
+    const prompt = `
+Instructions:
 - Summarize the case and its significance.
 - Detail each piece of evidence and its relevance.
-- Present findings in a logical, clear, and concise manner.
-- Use formal language suitable for a court presentation.
-- Ensure the report is organized with headings and sections.
+- Present findings formally for court usage.
 
 Case Details:
 FIR No.: ${caseDetails.courtId}
 Case ID: ${caseDetails.caseId}
-Case Description: ${caseDetails.caseDescription}
-Case Type: ${caseDetails.caseType}
+Description: ${caseDetails.caseDescription}
+Type: ${caseDetails.caseType}
 Petitioner: ${caseDetails.petitioner}
 Respondent: ${caseDetails.respondent}
 Status: ${caseDetails.status}
-Start Date: ${caseDetails.startDateTime}
-Submitted By: ${caseDetails.submittedBy}
+
 Evidences:
 ${evidences
-          .map(
-            (evidence) =>
-              `Evidence ID: ${evidence.evidenceId}
-Description: ${evidence.description}
-Officer Name: ${evidence.officerName}
-Location: ${evidence.location}
-Evidence Type: ${evidence.evidenceType}
-Timestamp: ${new Date(evidence.timestamp * 1000).toLocaleString()}`
-          )
-          .join("\n")}
+  .map(
+    (e) => `
+Evidence ID: ${e.evidenceId}
+Description: ${e.description}
+Officer: ${e.officerName}
+Location: ${e.location}
+Timestamp: ${new Date(
+      e.timestamp * 1000
+    ).toLocaleString()}
+`
+  )
+  .join("\n")}
 `;
-      const llm = new ChatGoogleGenerativeAI({
-        model: "gemini-2.0-flash",
-        temperature: 0,
-        apiKey: process.env.NEXT_PUBLIC_GOOGLE_API_KEY,
-      });
-      const response = await llm.invoke([{ role: "user", content: prompt }]);
-      let aiReportContent = response.content;
-      if (!aiReportContent) {
-        throw new Error("Failed to generate AI report.");
-      }
-      setAiReport(
-        Array.isArray(aiReportContent)
-          ? aiReportContent.map((c: any) => c.text || c).join("")
-          : aiReportContent
-      );
-    } catch (err) {
-      console.error(err);
-      toast({
-        title: "Error generating AI audit report.",
-        description: err.message || "An unknown error occurred.",
-        status: "error",
-        duration: 5000,
-        isClosable: true,
-      });
-      onReportClose();
+
+    // ✅ CALL SERVER API (NOT GEMINI DIRECTLY)
+    const res = await fetch("/api/ai-chat", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        message: prompt,
+      }),
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      throw new Error(data.error || "AI generation failed");
     }
-  };
+
+    setAiReport(data.reply);
+  } catch (err: any) {
+    console.error(err);
+
+    toast({
+      title: "Error generating AI audit report",
+      description: err.message,
+      status: "error",
+      duration: 5000,
+      isClosable: true,
+    });
+
+    onReportClose();
+  }
+};
 
   // Download PDF report.
   const downloadPDF = () => {
@@ -505,6 +512,16 @@ Timestamp: ${new Date(evidence.timestamp * 1000).toLocaleString()}`
 
   // Handler for "Update Custody Chain" modal submission.
   const handleUpdateChainSubmit = async () => {
+    if (!canUpdateCustody) {
+    toast({
+      title: "Permission Denied",
+      description: "Analyst cannot update custody chain.",
+      status: "error",
+      duration: 4000,
+      isClosable: true,
+    });
+    return;
+  }
     setIsSubmittingUpdate(true);
     try {
       if (!selectedUpdateEvidence) {

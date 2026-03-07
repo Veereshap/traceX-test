@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import FeatureBoxes from "@/components/FeatureBoxes";
 
 export default function HomePage() {
-  const images: string[] = ["/img1.png", "/img2.png", "/img3.png", "/img4.png"];
+  const images: string[] = ["/img1.png", "/img2.png", "/img3.png"];
   const [currentImageIndex, setCurrentImageIndex] = useState<number>(0);
 
   useEffect(() => {

@@ -88,7 +88,7 @@ const Header = () => {
             <div className={`overflow-hidden transition-[max-height] duration-300 ease-in-out md:hidden bg-[rgb(23,0,108)] text-white px-4 ${isDropdownOpen ? "max-h-40" : "max-h-0"}`}>
                 <div className="py-2">
                     <div className="flex items-center gap-2">
-                        <a href="/" className="text-white no-underline">⛓️ TraceX</a>
+                        <a href="/" className="text-white no-underline">⛓️ SecureX</a>
                         <span>|</span>
                         <div>
                             <button onClick={decreaseFont} className="m-1 text-xs bg-gray-200 text-black px-2 py-1 rounded-md">-A</button>
@@ -110,7 +110,7 @@ const Header = () => {
             <div className="hidden md:flex items-center justify-between px-4 py-2">
                 <div>{currentTime ? formatDateTime(currentTime) : "Loading..."}</div>
                 <div className="flex items-center gap-2">
-                    <a href="/" className="text-white no-underline">⛓️ TraceX</a>
+                    <a href="/" className="text-white no-underline">⛓️ SecureX</a>
                     <span>|</span>
                     <div>
                         <button onClick={decreaseFont} className="m-1 text-xs bg-gray-200 text-black px-2 py-1 rounded-md">-A</button>
