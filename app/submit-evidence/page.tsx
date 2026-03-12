@@ -10,6 +10,7 @@ import {
   Input,
   Textarea,
   Heading,
+  Text,
   useToast,
   Select,
   Alert,
@@ -219,78 +220,153 @@ export default function SubmitEvidence() {
   }
 
   return (
-    <Box className="min-h-screen flex justify-center items-center pt-10 p-6">
-      <Box maxW="700px" w="100%">
-        <Heading as="h1" size="lg" mb={6}>
+    <Box className="min-h-screen flex justify-center items-center pt-16 pb-16 px-6 bg-muted/40">
+      <Box 
+        maxW="700px" 
+        w="100%" 
+        p={8} 
+        borderRadius="xl"
+        className="bg-card border border-border shadow-sm"
+      >
+        <Heading as="h1" size="xl" mb={2} color="hsl(var(--foreground))" fontWeight="bold">
           Submit Evidence
         </Heading>
-        <FormControl id="caseId" mb={4} isRequired>
-          <FormLabel>Case ID</FormLabel>
-          <Input placeholder="Enter case ID" ref={caseIdRef} className="mb-4 w-full px-4 py-2 shadow-md rounded transition duration-200 ease-in-out hover:shadow-lg" />
-        </FormControl>
+        <Text color="hsl(var(--muted-foreground))" mb={8} fontSize="md">
+          Upload and submit evidence securely to the blockchain system.
+        </Text>
 
-        <FormControl id="evidenceId" mb={4} isRequired>
-          <FormLabel>Evidence ID (Pre-assigned)</FormLabel>
-          <Input placeholder="Enter evidence ID" ref={evidenceIdRef} className="mb-4 w-full px-4 py-2 shadow-md rounded transition duration-200 ease-in-out hover:shadow-lg" />
-        </FormControl>
+        <Box as="form" display="flex" flexDirection="column" gap={6}>
+          <FormControl id="caseId" isRequired>
+            <FormLabel fontWeight="semibold" color="hsl(var(--foreground))" mb={2}>Case ID</FormLabel>
+            <Input 
+              placeholder="Enter case ID" 
+              ref={caseIdRef} 
+              size="lg"
+              borderRadius="md"
+              className="bg-background text-foreground border-input placeholder:text-muted-foreground"
+              _hover={{ borderColor: "hsl(var(--ring))" }}
+              _focus={{ borderColor: "hsl(var(--ring))", boxShadow: "0 0 0 1px hsl(var(--ring))" }}
+            />
+          </FormControl>
 
-        <FormControl id="officerName" mb={4} isRequired>
-          <FormLabel>Officer Name</FormLabel>
-          <Input placeholder="Enter officer name" ref={officerNameRef} className="mb-4 w-full px-4 py-2 shadow-md rounded transition duration-200 ease-in-out hover:shadow-lg" />
-        </FormControl>
+          <FormControl id="evidenceId" isRequired>
+            <FormLabel fontWeight="semibold" color="hsl(var(--foreground))" mb={2}>Evidence ID (Pre-assigned)</FormLabel>
+            <Input 
+              placeholder="Enter evidence ID" 
+              ref={evidenceIdRef} 
+              size="lg"
+              borderRadius="md"
+              className="bg-background text-foreground border-input placeholder:text-muted-foreground"
+              _hover={{ borderColor: "hsl(var(--ring))" }}
+              _focus={{ borderColor: "hsl(var(--ring))", boxShadow: "0 0 0 1px hsl(var(--ring))" }}
+            />
+          </FormControl>
 
-        <FormControl id="location" mb={4} isRequired>
-          <FormLabel>Location</FormLabel>
-          <Input placeholder="Enter location" ref={locationRef} className="mb-4 w-full px-4 py-2 shadow-md rounded transition duration-200 ease-in-out hover:shadow-lg" />
-        </FormControl>
+          <FormControl id="officerName" isRequired>
+            <FormLabel fontWeight="semibold" color="hsl(var(--foreground))" mb={2}>Officer Name</FormLabel>
+            <Input 
+              placeholder="Enter officer name" 
+              ref={officerNameRef} 
+              size="lg"
+              borderRadius="md"
+              className="bg-background text-foreground border-input placeholder:text-muted-foreground"
+              _hover={{ borderColor: "hsl(var(--ring))" }}
+              _focus={{ borderColor: "hsl(var(--ring))", boxShadow: "0 0 0 1px hsl(var(--ring))" }}
+            />
+          </FormControl>
 
-        <FormControl id="evidenceType" mb={4} isRequired>
-          <FormLabel>Evidence Type</FormLabel>
-          <Select
-            placeholder="Select evidence type"
-            value={evidenceType.toString()}
-            onChange={(e) => setEvidenceType(Number(e.target.value))}
+          <FormControl id="location" isRequired>
+            <FormLabel fontWeight="semibold" color="hsl(var(--foreground))" mb={2}>Location</FormLabel>
+            <Input 
+              placeholder="Enter location" 
+              ref={locationRef} 
+              size="lg"
+              borderRadius="md"
+              className="bg-background text-foreground border-input placeholder:text-muted-foreground"
+              _hover={{ borderColor: "hsl(var(--ring))" }}
+              _focus={{ borderColor: "hsl(var(--ring))", boxShadow: "0 0 0 1px hsl(var(--ring))" }}
+            />
+          </FormControl>
+
+          <FormControl id="evidenceType" isRequired>
+            <FormLabel fontWeight="semibold" color="hsl(var(--foreground))" mb={2}>Evidence Type</FormLabel>
+            <Select
+              placeholder="Select evidence type"
+              value={evidenceType.toString()}
+              onChange={(e) => setEvidenceType(Number(e.target.value))}
+              size="lg"
+              borderRadius="md"
+              className="bg-background text-foreground border-input placeholder:text-muted-foreground"
+              _hover={{ borderColor: "hsl(var(--ring))" }}
+              _focus={{ borderColor: "hsl(var(--ring))", boxShadow: "0 0 0 1px hsl(var(--ring))" }}
+            >
+              <option value="0">Forensic Evidence</option>
+              <option value="1">Computer-Based Evidence</option>
+              <option value="2">Network & Internet-Based Evidence</option>
+              <option value="3">Social Media & Communication Evidence</option>
+              <option value="4">Mobile Device Evidence (GPS Data)</option>
+              <option value="5">Cybercrime Evidence</option>
+              <option value="6">Surveillance & IoT Data</option>
+              <option value="7">Financial & Transactional Evidence</option>
+            </Select>
+          </FormControl>
+
+          <FormControl id="evidenceDescription" isRequired>
+            <FormLabel fontWeight="semibold" color="hsl(var(--foreground))" mb={2}>Evidence Description</FormLabel>
+            <Textarea
+              placeholder="Enter evidence description"
+              ref={evidenceDescriptionRef}
+              size="lg"
+              borderRadius="md"
+              minH="120px"
+              className="bg-background text-foreground border-input placeholder:text-muted-foreground"
+              _hover={{ borderColor: "hsl(var(--ring))" }}
+              _focus={{ borderColor: "hsl(var(--ring))", boxShadow: "0 0 0 1px hsl(var(--ring))" }}
+            />
+          </FormControl>
+
+          <FormControl id="file" isRequired>
+            <FormLabel fontWeight="semibold" color="hsl(var(--foreground))" mb={2}>Upload Evidence File</FormLabel>
+            <Box
+              p={4}
+              borderWidth="2px"
+              borderStyle="dashed"
+              borderColor="hsl(var(--border))"
+              borderRadius="md"
+              _hover={{ borderColor: "hsl(var(--ring))" }}
+              transition="all 0.2s"
+              bg="hsl(var(--background))"
+            >
+              <Input
+                type="file"
+                accept="*"
+                onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+                  setFile(e.target.files ? Array.from(e.target.files) : [])
+                }
+                size="lg"
+                border="none"
+                p={0}
+                _focus={{ boxShadow: "none" }}
+              />
+            </Box>
+          </FormControl>
+
+          <Button
+            bg="hsl(var(--primary))"
+            color="hsl(var(--primary-foreground))"
+            size="lg"
+            isLoading={isSubmitting}
+            onClick={handleAddEvidence}
+            width="full"
+            borderRadius="md"
+            fontWeight="semibold"
+            _hover={{ bg: "hsl(var(--primary) / 0.9)" }}
+            _active={{ bg: "hsl(var(--primary))" }}
+            mt={2}
           >
-            <option value="0">Forensic Evidence</option>
-            <option value="1">Computer-Based Evidence</option>
-            <option value="2">Network & Internet-Based Evidence</option>
-            <option value="3">Social Media & Communication Evidence</option>
-            <option value="4">Mobile Device Evidence (GPS Data)</option>
-            <option value="5">Cybercrime Evidence</option>
-            <option value="6">Surveillance & IoT Data</option>
-            <option value="7">Financial & Transactional Evidence</option>
-          </Select>
-        </FormControl>
-
-        <FormControl id="evidenceDescription" mb={4} isRequired>
-          <FormLabel>Evidence Description</FormLabel>
-          <Textarea
-            placeholder="Enter evidence description"
-            ref={evidenceDescriptionRef}
-            className="mb-4 w-full px-4 py-2 shadow-md rounded transition duration-200 ease-in-out hover:shadow-lg"
-          />
-        </FormControl>
-
-        <FormControl id="file" mb={6} isRequired>
-          <FormLabel>Upload Evidence File</FormLabel>
-          <Input
-            type="file"
-            accept="*"
-            onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-              setFile(e.target.files ? Array.from(e.target.files) : [])
-            }
-
-          />
-        </FormControl>
-
-        <Button
-          colorScheme="teal"
-          isLoading={isSubmitting}
-          onClick={handleAddEvidence}
-          width="full"
-        >
-          Submit Evidence
-        </Button>
+            Submit Evidence
+          </Button>
+        </Box>
       </Box>
     </Box>
   );

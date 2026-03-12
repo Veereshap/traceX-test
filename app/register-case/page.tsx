@@ -10,6 +10,7 @@ import {
   Input,
   Textarea,
   Heading,
+  Text,
   useToast,
   Select,
   Alert,
@@ -146,74 +147,121 @@ export default function RegisterCase() {
   }
 
   return (
-    <Box className="min-h-screen flex justify-center items-center pt-10 p-6">
-      <Box maxW="700px" w="100%">
-        <Heading as="h1" size="lg" mb={6}>
-          Register Cases
-        </Heading>
-        <FormControl id="courtId" mb={4} isRequired>
-          <FormLabel>FIR No.</FormLabel>
-          <Input
-            placeholder="Enter FIR No."
-            ref={courtIdRef}
-            className="mb-4 w-full px-4 py-2 shadow-md rounded transition duration-200 ease-in-out hover:shadow-lg"
-          />
-        </FormControl>
-
-        <FormControl id="caseDescription" mb={4} isRequired>
-          <FormLabel>Case Description</FormLabel>
-          <Textarea
-            placeholder="Enter case description"
-            ref={caseDescriptionRef}
-            className="mb-4 w-full px-4 py-2 shadow-md rounded transition duration-200 ease-in-out hover:shadow-lg"
-          />
-        </FormControl>
-
-        <FormControl id="caseType" mb={4} isRequired>
-          <FormLabel>Case Type</FormLabel>
-          <Select placeholder="Select case type" ref={caseTypeRef}>
-            <option value="Civil">Civil</option>
-            <option value="Criminal">Criminal</option>
-            <option value="Family">Family</option>
-            {/* Add more options as needed */}
-          </Select>
-        </FormControl>
-
-        <FormControl id="petitioner" mb={4} isRequired>
-          <FormLabel>Petitioner</FormLabel>
-          <Input
-            placeholder="Enter petitioner name"
-            ref={petitionerRef}
-            className="mb-4 w-full px-4 py-2 shadow-md rounded transition duration-200 ease-in-out hover:shadow-lg"
-          />
-        </FormControl>
-
-        <FormControl id="respondent" mb={4} isRequired>
-          <FormLabel>Respondent</FormLabel>
-          <Input
-            placeholder="Enter respondent name"
-            ref={respondentRef}
-            className="mb-4 w-full px-4 py-2 shadow-md rounded transition duration-200 ease-in-out hover:shadow-lg"
-          />
-        </FormControl>
-
-        <FormControl id="startDateTime" mb={4} isRequired>
-          <FormLabel>Start Date</FormLabel>
-          <Input
-            type="date"
-            ref={startDateRef}
-            className="mb-4 w-full px-4 py-2 shadow-md rounded transition duration-200 ease-in-out hover:shadow-lg"
-          />
-        </FormControl>
-
-        <Button
-          colorScheme="teal"
-          isLoading={isSubmitting}
-          onClick={handleAddCase}
-          width="full"
-        >
+    <Box className="min-h-screen flex justify-center items-center pt-16 pb-16 px-6 bg-muted/40">
+      <Box 
+        maxW="700px" 
+        w="100%" 
+        p={8} 
+        borderRadius="xl"
+        className="bg-card border border-border shadow-sm"
+      >
+        <Heading as="h1" size="xl" mb={2} color="hsl(var(--foreground))" fontWeight="bold">
           Register Case
-        </Button>
+        </Heading>
+        <Text color="hsl(var(--muted-foreground))" mb={8} fontSize="md">
+          Fill in the details below to register a new case in the system.
+        </Text>
+
+        <Box as="form" display="flex" flexDirection="column" gap={6}>
+          <FormControl id="courtId" isRequired>
+            <FormLabel fontWeight="semibold" color="hsl(var(--foreground))" mb={2}>FIR No.</FormLabel>
+            <Input
+              placeholder="Enter FIR No."
+              ref={courtIdRef}
+              size="lg"
+              borderRadius="md"
+              className="bg-background text-foreground border-input placeholder:text-muted-foreground"
+              _hover={{ borderColor: "hsl(var(--ring))" }}
+              _focus={{ borderColor: "hsl(var(--ring))", boxShadow: "0 0 0 1px hsl(var(--ring))" }}
+            />
+          </FormControl>
+
+          <FormControl id="caseDescription" isRequired>
+            <FormLabel fontWeight="semibold" color="hsl(var(--foreground))" mb={2}>Case Description</FormLabel>
+            <Textarea
+              placeholder="Enter case description"
+              ref={caseDescriptionRef}
+              size="lg"
+              borderRadius="md"
+              minH="120px"
+              className="bg-background text-foreground border-input placeholder:text-muted-foreground"
+              _hover={{ borderColor: "hsl(var(--ring))" }}
+              _focus={{ borderColor: "hsl(var(--ring))", boxShadow: "0 0 0 1px hsl(var(--ring))" }}
+            />
+          </FormControl>
+
+          <FormControl id="caseType" isRequired>
+            <FormLabel fontWeight="semibold" color="hsl(var(--foreground))" mb={2}>Case Type</FormLabel>
+            <Select 
+              placeholder="Select case type" 
+              ref={caseTypeRef}
+              size="lg"
+              borderRadius="md"
+              className="bg-background text-foreground border-input placeholder:text-muted-foreground"
+              _hover={{ borderColor: "hsl(var(--ring))" }}
+              _focus={{ borderColor: "hsl(var(--ring))", boxShadow: "0 0 0 1px hsl(var(--ring))" }}
+            >
+              <option value="Civil">Civil</option>
+              <option value="Criminal">Criminal</option>
+              <option value="Family">Family</option>
+            </Select>
+          </FormControl>
+
+          <FormControl id="petitioner" isRequired>
+            <FormLabel fontWeight="semibold" color="hsl(var(--foreground))" mb={2}>Petitioner</FormLabel>
+            <Input
+              placeholder="Enter petitioner name"
+              ref={petitionerRef}
+              size="lg"
+              borderRadius="md"
+              className="bg-background text-foreground border-input placeholder:text-muted-foreground"
+              _hover={{ borderColor: "hsl(var(--ring))" }}
+              _focus={{ borderColor: "hsl(var(--ring))", boxShadow: "0 0 0 1px hsl(var(--ring))" }}
+            />
+          </FormControl>
+
+          <FormControl id="respondent" isRequired>
+            <FormLabel fontWeight="semibold" color="hsl(var(--foreground))" mb={2}>Respondent</FormLabel>
+            <Input
+              placeholder="Enter respondent name"
+              ref={respondentRef}
+              size="lg"
+              borderRadius="md"
+              className="bg-background text-foreground border-input placeholder:text-muted-foreground"
+              _hover={{ borderColor: "hsl(var(--ring))" }}
+              _focus={{ borderColor: "hsl(var(--ring))", boxShadow: "0 0 0 1px hsl(var(--ring))" }}
+            />
+          </FormControl>
+
+          <FormControl id="startDateTime" isRequired>
+            <FormLabel fontWeight="semibold" color="hsl(var(--foreground))" mb={2}>Start Date</FormLabel>
+            <Input
+              type="date"
+              ref={startDateRef}
+              size="lg"
+              borderRadius="md"
+              className="bg-background text-foreground border-input placeholder:text-muted-foreground"
+              _hover={{ borderColor: "hsl(var(--ring))" }}
+              _focus={{ borderColor: "hsl(var(--ring))", boxShadow: "0 0 0 1px hsl(var(--ring))" }}
+            />
+          </FormControl>
+
+          <Button
+            bg="hsl(var(--primary))"
+            color="hsl(var(--primary-foreground))"
+            size="lg"
+            isLoading={isSubmitting}
+            onClick={handleAddCase}
+            width="full"
+            borderRadius="md"
+            fontWeight="semibold"
+            _hover={{ bg: "hsl(var(--primary) / 0.9)" }}
+            _active={{ bg: "hsl(var(--primary))" }}
+            mt={2}
+          >
+            Register Case
+          </Button>
+        </Box>
       </Box>
     </Box>
   );

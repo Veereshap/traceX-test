@@ -443,7 +443,21 @@ Timestamp: ${new Date(
     doc.text("AI Audit Report", 105, 20, { align: "center" });
     const lines = doc.splitTextToSize(aiReport, 180);
     doc.setFontSize(12);
-    doc.text(lines, 15, 30);
+    
+    let yPosition = 30;
+    const pageHeight = doc.internal.pageSize.getHeight();
+    const margin = 15;
+    const lineHeight = 5;
+    
+    for (let i = 0; i < lines.length; i++) {
+      if (yPosition + lineHeight > pageHeight - margin) {
+        doc.addPage();
+        yPosition = margin;
+      }
+      doc.text(lines[i], margin, yPosition);
+      yPosition += lineHeight;
+    }
+    
     doc.save(`AI_Audit_Report_Case_${caseId}.pdf`);
   };
 
@@ -1077,7 +1091,7 @@ Timestamp: ${new Date(
                 borderWidth="1px"
                 borderRadius="md"
                 borderColor="gray.500"
-                _hover={{ bg: "gray.50" }}
+                _hover={{ bg: "hsl(var(--accent))" }}
               >
                 <Text>
                   <strong>Evidence ID:</strong> {evidence.evidenceId}

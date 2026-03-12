@@ -1,8 +1,8 @@
 export type SiteConfig = typeof siteConfig;
 
 export const siteConfig = {
-	name: "TraceX",
+	name: "SecureX",
 	description: "Blockchain for Justice",
 	logo: "/logo.png",
-	footerText: "TraceX © 2025",
+	footerText: "SecureX © 2026",
 };

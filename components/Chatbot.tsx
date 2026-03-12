@@ -118,7 +118,7 @@ export default function ChatbotWindow() {
             height={24}
             className="w-6 h-6 rounded-full object-cover"
           />
-          <span className="font-medium">TraceX Legal Chat</span>
+          <span className="font-medium">SecureX Legal Chat</span>
         </div>
         <div className="flex gap-2">
           <button onClick={toggleMinimize} className="text-white hover:text-gray-200 focus:outline-none">

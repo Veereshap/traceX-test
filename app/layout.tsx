@@ -14,6 +14,7 @@ import {
   RainbowKitProvider,
   connectorsForWallets,
   lightTheme as rainbowLightTheme,
+  darkTheme as rainbowDarkTheme,
 } from "@rainbow-me/rainbowkit";
 import {
   metaMaskWallet,
@@ -98,15 +99,14 @@ export default function RootLayout({
       </head>
 
       <body
-        className={clsx("min-h-screen bg-white text-black antialiased")}
-        style={{ backgroundColor: "white" }}
+        className={clsx("min-h-screen bg-background text-foreground antialiased")}
       >
         <WagmiConfig config={wagmiConfig}>
-          <RainbowKitProvider chains={chains} theme={rainbowLightTheme()}>
+          <RainbowKitProvider chains={chains} theme={typeof document !== 'undefined' && document.documentElement.classList.contains('dark') ? rainbowDarkTheme() : rainbowLightTheme()}>
             <ThirdwebProvider clientId={process.env.NEXT_PUBLIC_THIRDWEB_CLIENT_ID as string}>
               <Providers>
                 <ChatbotProvider>
-                <div className="flex flex-col min-h-screen bg-white">
+                <div className="flex flex-col min-h-screen bg-background">
                   {/* Render Header and TopBar */}
                   <Header />
                   <TopBar />

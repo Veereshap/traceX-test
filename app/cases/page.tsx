@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import {
   Box,
   Heading,
+  Text,
   Table,
   Thead,
   Tbody,
@@ -310,69 +311,112 @@ export default function CasesList() {
   }
 
   return (
-    <Box minH="100vh" p={["4", "6", "7"]} maxW="7xl" mx="auto">
-      <Heading as="h1" size={["lg", "xl"]} mb={6}>
-        Registered Cases
-      </Heading>
+    <Box minH="100vh" p={8} maxW="7xl" mx="auto" className="bg-muted/40">
+      <Box mb={8}>
+        <Heading as="h1" size="xl" mb={2} color="hsl(var(--foreground))" fontWeight="bold">
+          Registered Cases
+        </Heading>
+        <Text color="hsl(var(--muted-foreground))" fontSize="md">
+          View and manage all registered cases in the system.
+        </Text>
+      </Box>
 
       {/* Advanced Filters */}
-      <Box p={4} mb={6} borderWidth="1px" borderRadius="md">
-        <Heading as="h2" size="md" mb={4}>
+      <Box 
+        p={6} 
+        mb={6} 
+        bg="hsl(var(--card))"
+        borderWidth="1px" 
+        borderColor="hsl(var(--border))"
+        borderRadius="xl"
+        boxShadow="sm"
+      >
+        <Heading as="h2" size="lg" mb={4} color="hsl(var(--foreground))" fontWeight="semibold">
           Advanced Filters
         </Heading>
         <SimpleGrid columns={[1, 2, 3]} spacing={4}>
           <FormControl>
-            <FormLabel>Description</FormLabel>
+            <FormLabel fontWeight="medium" color="hsl(var(--foreground))" mb={2}>Description</FormLabel>
             <Input
               placeholder="Search description"
               value={descriptionQuery}
               onChange={(e) =>
                 setDescriptionQuery(e.target.value.toLowerCase())
               }
+              size="md"
+              borderRadius="md"
+              className="bg-background text-foreground border-input placeholder:text-muted-foreground"
+              _hover={{ borderColor: "hsl(var(--ring))" }}
+              _focus={{ borderColor: "hsl(var(--ring))", boxShadow: "0 0 0 1px hsl(var(--ring))" }}
             />
           </FormControl>
           <FormControl>
-            <FormLabel>Petitioner</FormLabel>
+            <FormLabel fontWeight="medium" color="hsl(var(--foreground))" mb={2}>Petitioner</FormLabel>
             <Input
               placeholder="Search petitioner"
               value={petitionerQuery}
               onChange={(e) =>
                 setPetitionerQuery(e.target.value.toLowerCase())
               }
+              size="md"
+              borderRadius="md"
+              className="bg-background text-foreground border-input placeholder:text-muted-foreground"
+              _hover={{ borderColor: "hsl(var(--ring))" }}
+              _focus={{ borderColor: "hsl(var(--ring))", boxShadow: "0 0 0 1px hsl(var(--ring))" }}
             />
           </FormControl>
           <FormControl>
-            <FormLabel>Respondent</FormLabel>
+            <FormLabel fontWeight="medium" color="hsl(var(--foreground))" mb={2}>Respondent</FormLabel>
             <Input
               placeholder="Search respondent"
               value={respondentQuery}
               onChange={(e) =>
                 setRespondentQuery(e.target.value.toLowerCase())
               }
+              size="md"
+              borderRadius="md"
+              className="bg-background text-foreground border-input placeholder:text-muted-foreground"
+              _hover={{ borderColor: "hsl(var(--ring))" }}
+              _focus={{ borderColor: "hsl(var(--ring))", boxShadow: "0 0 0 1px hsl(var(--ring))" }}
             />
           </FormControl>
           <FormControl>
-            <FormLabel>FIR No.</FormLabel>
+            <FormLabel fontWeight="medium" color="hsl(var(--foreground))" mb={2}>FIR No.</FormLabel>
             <Input
               placeholder="Filter by FIR No."
               value={courtIdFilter}
               onChange={(e) => setCourtIdFilter(e.target.value)}
+              size="md"
+              borderRadius="md"
+              className="bg-background text-foreground border-input placeholder:text-muted-foreground"
+              _hover={{ borderColor: "hsl(var(--ring))" }}
+              _focus={{ borderColor: "hsl(var(--ring))", boxShadow: "0 0 0 1px hsl(var(--ring))" }}
             />
           </FormControl>
           <FormControl>
-            <FormLabel>Case Type</FormLabel>
+            <FormLabel fontWeight="medium" color="hsl(var(--foreground))" mb={2}>Case Type</FormLabel>
             <Input
               placeholder="Filter by case type"
               value={caseTypeFilter}
               onChange={(e) => setCaseTypeFilter(e.target.value.toLowerCase())}
+              size="md"
+              borderRadius="md"
+              className="bg-background text-foreground border-input placeholder:text-muted-foreground"
+              _hover={{ borderColor: "hsl(var(--ring))" }}
+              _focus={{ borderColor: "hsl(var(--ring))", boxShadow: "0 0 0 1px hsl(var(--ring))" }}
             />
           </FormControl>
           <FormControl>
-            <FormLabel>Status</FormLabel>
+            <FormLabel fontWeight="medium" color="hsl(var(--foreground))" mb={2}>Status</FormLabel>
             <Select
               placeholder="Filter by status"
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
+              size="md"
+              borderRadius="md"
+              className="bg-background text-foreground border-input placeholder:text-muted-foreground"
+              _hover={{ borderColor: "hsl(var(--ring))" }}
+              _focus={{ borderColor: "hsl(var(--ring))", boxShadow: "0 0 0 1px hsl(var(--ring))" }}
             >
               <option value="Open">Open</option>
               <option value="Under Investigation">
@@ -382,34 +426,51 @@ export default function CasesList() {
             </Select>
           </FormControl>
           <FormControl>
-            <FormLabel>Submitted By</FormLabel>
+            <FormLabel fontWeight="medium" color="hsl(var(--foreground))" mb={2}>Submitted By</FormLabel>
             <Input
               placeholder="Name or address"
               value={submittedByQuery}
               onChange={(e) =>
                 setSubmittedByQuery(e.target.value.toLowerCase())
               }
+              size="md"
+              borderRadius="md"
+              className="bg-background text-foreground border-input placeholder:text-muted-foreground"
+              _hover={{ borderColor: "hsl(var(--ring))" }}
+              _focus={{ borderColor: "hsl(var(--ring))", boxShadow: "0 0 0 1px hsl(var(--ring))" }}
             />
           </FormControl>
           <FormControl>
-            <FormLabel>Date From</FormLabel>
+            <FormLabel fontWeight="medium" color="hsl(var(--foreground))" mb={2}>Date From</FormLabel>
             <Input
               type="date"
               value={dateFrom}
               onChange={(e) => setDateFrom(e.target.value)}
+              size="md"
+              borderRadius="md"
+              className="bg-background text-foreground border-input placeholder:text-muted-foreground"
+              _hover={{ borderColor: "hsl(var(--ring))" }}
+              _focus={{ borderColor: "hsl(var(--ring))", boxShadow: "0 0 0 1px hsl(var(--ring))" }}
             />
           </FormControl>
           <FormControl>
-            <FormLabel>Date To</FormLabel>
+            <FormLabel fontWeight="medium" color="hsl(var(--foreground))" mb={2}>Date To</FormLabel>
             <Input
               type="date"
               value={dateTo}
               onChange={(e) => setDateTo(e.target.value)}
+              size="md"
+              borderRadius="md"
+              className="bg-background text-foreground border-input placeholder:text-muted-foreground"
+              _hover={{ borderColor: "hsl(var(--ring))" }}
+              _focus={{ borderColor: "hsl(var(--ring))", boxShadow: "0 0 0 1px hsl(var(--ring))" }}
             />
           </FormControl>
         </SimpleGrid>
         <Button
-          mt={4}
+          mt={6}
+          bg="hsl(var(--secondary))"
+          color="hsl(var(--secondary-foreground))"
           onClick={() => {
             setDescriptionQuery("");
             setPetitionerQuery("");
@@ -421,57 +482,94 @@ export default function CasesList() {
             setDateFrom("");
             setDateTo("");
           }}
+          _hover={{ bg: "hsl(var(--secondary) / 0.8)" }}
+          fontWeight="medium"
         >
           Reset Filters
         </Button>
       </Box>
 
       {/* Cases Table */}
-      <Box overflowX="auto">
+      <Box 
+        overflowX="auto" 
+        bg="hsl(var(--card))"
+        borderRadius="xl"
+        borderWidth="1px"
+        borderColor="hsl(var(--border))"
+        boxShadow="sm"
+      >
         <Table variant="simple">
-          <Thead>
+          <Thead bg="hsl(var(--muted))">
             <Tr>
-              <Th>Case ID</Th>
-              <Th>FIR No.</Th>
-              <Th>Case Type</Th>
-              <Th>Description</Th>
-              <Th>Status</Th>
-              <Th>Submitted By</Th>
-              <Th>Action</Th>
+              <Th color="hsl(var(--foreground))" fontWeight="semibold" borderColor="hsl(var(--border))">Case ID</Th>
+              <Th color="hsl(var(--foreground))" fontWeight="semibold" borderColor="hsl(var(--border))">FIR No.</Th>
+              <Th color="hsl(var(--foreground))" fontWeight="semibold" borderColor="hsl(var(--border))">Case Type</Th>
+              <Th color="hsl(var(--foreground))" fontWeight="semibold" borderColor="hsl(var(--border))">Description</Th>
+              <Th color="hsl(var(--foreground))" fontWeight="semibold" borderColor="hsl(var(--border))">Status</Th>
+              <Th color="hsl(var(--foreground))" fontWeight="semibold" borderColor="hsl(var(--border))">Submitted By</Th>
+              <Th color="hsl(var(--foreground))" fontWeight="semibold" borderColor="hsl(var(--border))">Action</Th>
             </Tr>
           </Thead>
           <Tbody>
             {filteredCases.map((caseItem, index) => (
-              <Tr key={index}>
-                <Td>{caseItem.caseId}</Td>
-                <Td>{caseItem.courtId}</Td>
-                <Td>{caseItem.caseType}</Td>
-                <Td>
+              <Tr 
+                key={index}
+                _hover={{ bg: "hsl(var(--accent))" }}
+                transition="background-color 0.2s"
+              >
+                <Td borderColor="hsl(var(--border))" color="hsl(var(--foreground))" fontWeight="medium">{caseItem.caseId}</Td>
+                <Td borderColor="hsl(var(--border))" color="hsl(var(--muted-foreground))">{caseItem.courtId}</Td>
+                <Td borderColor="hsl(var(--border))" color="hsl(var(--muted-foreground))">{caseItem.caseType}</Td>
+                <Td borderColor="hsl(var(--border))" color="hsl(var(--muted-foreground))">
                   {caseItem.caseDescription.split(" ")
                     .slice(0, 5)
                     .join(" ")}
                   ...
                 </Td>
-                <Td>{caseItem.status}</Td>
-                <Td>
-                  {caseItem.submittedByName
-                    ? `${caseItem.submittedByName} (${caseItem.submittedBy})`
-                    : caseItem.submittedBy}
+                <Td borderColor="hsl(var(--border))">
+                  <Box
+                    as="span"
+                    px={2}
+                    py={1}
+                    borderRadius="md"
+                    fontSize="xs"
+                    fontWeight="semibold"
+                    className={`inline-flex items-center border border-border ${
+                      caseItem.status === "Open"
+                        ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-300"
+                        : caseItem.status === "Under Investigation"
+                          ? "bg-amber-500/15 text-amber-700 dark:text-amber-300"
+                          : "bg-muted text-muted-foreground"
+                    }`}
+                  >
+                    {caseItem.status}
+                  </Box>
                 </Td>
-                <Td>
-                  <HStack spacing={["2", "4"]} wrap="wrap">
+                <Td borderColor="hsl(var(--border))" color="hsl(var(--muted-foreground))" fontSize="sm">
+                  {caseItem.submittedByName
+                    ? `${caseItem.submittedByName} (${caseItem.submittedBy.slice(0, 6)}...)`
+                    : `${caseItem.submittedBy.slice(0, 6)}...`}
+                </Td>
+                <Td borderColor="hsl(var(--border))">
+                  <HStack spacing={2} wrap="wrap">
                     <Button
-                      colorScheme="teal"
+                      bg="hsl(var(--primary))"
+                      color="hsl(var(--primary-foreground))"
                       size="sm"
                       onClick={() => handleViewCase(caseItem.caseId)}
+                      _hover={{ bg: "hsl(var(--primary) / 0.9)" }}
+                      fontWeight="medium"
                     >
                       View Details
                     </Button>
                     {canEdit && (
                       <Button
-                        colorScheme="orange"
+                        bg="orange.500"
+                        color="white"
                         size="sm"
                         onClick={() => handleChangeStatus(caseItem.caseId)}
+                        _hover={{ bg: "orange.600" }}
+                        fontWeight="medium"
                       >
                         Change Status
                       </Button>

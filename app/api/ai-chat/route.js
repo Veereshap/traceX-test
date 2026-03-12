@@ -23,7 +23,7 @@ export async function POST(req) {
 
     // Initialize the ChatGoogleGenerativeAI instance using Gemini 1.5 Pro
     const llm = new ChatGoogleGenerativeAI({
-      model: "gemini-2.0-flash",
+      model: "gemini-2.5-flash",
       temperature: 0.5,
       apiKey: process.env.GOOGLE_API_KEY,
     });

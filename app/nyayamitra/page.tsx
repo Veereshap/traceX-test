@@ -44,7 +44,7 @@ export default function Threats() {
             name: "fullName",
             label: "Full Legal Name",
             instructions: "Enter your complete legal name as it appears on official records.",
-            icon: <CheckCircle2 className="text-gray-700" />,
+            icon: <CheckCircle2 className="text-gray-700 dark:text-gray-300" />,
             required: true,
         },
         {
@@ -52,7 +52,7 @@ export default function Threats() {
             label: "Residential Address",
             instructions: "Provide your full residential address including street, city, state, and postal code.",
             type: "textarea",
-            icon: <Info className="text-gray-700" />,
+            icon: <Info className="text-gray-700 dark:text-gray-300" />,
             required: true,
         },
         {
@@ -60,20 +60,20 @@ export default function Threats() {
             label: "Email Address",
             instructions: "Enter your active email address for correspondence and case updates.",
             type: "email",
-            icon: <Info className="text-gray-700" />,
+            icon: <Info className="text-gray-700 dark:text-gray-300" />,
             required: true,
         },
         {
             name: "phoneNumber",
             label: "Phone Number",
             instructions: "Provide your contact number with the country code if applicable.",
-            icon: <Info className="text-gray-700" />,
+            icon: <Info className="text-gray-700 dark:text-gray-300" />,
         },
         {
             name: "caseTitle",
             label: "Case Title",
             instructions: "Enter a brief title for your legal case or complaint.",
-            icon: <Lightbulb className="text-gray-700" />,
+            icon: <Lightbulb className="text-gray-700 dark:text-gray-300" />,
             required: true,
         },
         {
@@ -81,7 +81,7 @@ export default function Threats() {
             label: "Case Description",
             instructions: "Describe your legal issue in detail, including relevant events and dates.",
             type: "textarea",
-            icon: <Lightbulb className="text-gray-700" />,
+            icon: <Lightbulb className="text-gray-700 dark:text-gray-300" />,
             required: true,
         },
         {
@@ -89,14 +89,14 @@ export default function Threats() {
             label: "Defendant Details",
             instructions: "Provide the full legal name and contact information of the opposing party (if applicable).",
             type: "textarea",
-            icon: <Info className="text-gray-700" />,
+            icon: <Info className="text-gray-700 dark:text-gray-300" />,
         },
         {
             name: "dateOfIncident",
             label: "Date of Incident",
             instructions: "Specify the exact date when the incident or issue occurred.",
             type: "date",
-            icon: <Info className="text-gray-700" />,
+            icon: <Info className="text-gray-700 dark:text-gray-300" />,
             required: true,
         },
         {
@@ -104,14 +104,14 @@ export default function Threats() {
             label: "Evidence Links",
             instructions: "Provide links or references to any evidence that supports your claim.",
             type: "textarea",
-            icon: <Shield className="text-gray-700" />,
+            icon: <Shield className="text-gray-700 dark:text-gray-300" />,
         },
         {
             name: "additionalRemarks",
             label: "Additional Remarks",
             instructions: "Enter any extra information or remarks that might help support your legal case.",
             type: "textarea",
-            icon: <FileText className="text-gray-700" />,
+            icon: <FileText className="text-gray-700 dark:text-gray-300" />,
         },
     ]
 
@@ -122,12 +122,26 @@ export default function Threats() {
     const [botSpeaking, setBotSpeaking] = useState(false)
     const [progress, setProgress] = useState(0)
     const [activeTab, setActiveTab] = useState("form")
-    const [highContrastMode, setHighContrastMode] = useState(false)
+    const [isDarkMode, setIsDarkMode] = useState(false)
     const [largeTextMode, setLargeTextMode] = useState(false)
     const [screenReaderMode, setScreenReaderMode] = useState(false)
     const recognitionRef = useRef<any>(null)
     const formRef = useRef<HTMLDivElement>(null)
 
+    // Detect dark mode from the <html> element
+    useEffect(() => {
+        const htmlEl = document.documentElement
+        const checkDarkMode = () => {
+            setIsDarkMode(htmlEl.classList.contains("dark"))
+        }
+        checkDarkMode()
+        const observer = new MutationObserver(checkDarkMode)
+        observer.observe(htmlEl, { attributes: true, attributeFilter: ["class"] })
+        return () => observer.disconnect()
+    }, [])
+
+    // High contrast is always ON in dark mode, always OFF in light mode
+    const highContrastMode = isDarkMode
     // Calculate progress
     useEffect(() => {
         const filledRequiredFields = fields
@@ -378,21 +392,6 @@ export default function Threats() {
                             transition={{ delay: 0.3 }}
                             className="mt-4 flex flex-wrap justify-center gap-4"
                         >
-                            <TooltipProvider>
-                                <Tooltip>
-                                    <TooltipTrigger asChild>
-                                        <div className="flex items-center space-x-2">
-                                            <Switch id="high-contrast" checked={highContrastMode} onCheckedChange={setHighContrastMode} />
-                                            <Label htmlFor="high-contrast" className="text-gray-700 dark:text-gray-300 cursor-pointer">
-                                                High Contrast
-                                            </Label>
-                                        </div>
-                                    </TooltipTrigger>
-                                    <TooltipContent>
-                                        <p>Enhances visual contrast for better readability</p>
-                                    </TooltipContent>
-                                </Tooltip>
-                            </TooltipProvider>
 
                             <TooltipProvider>
                                 <Tooltip>

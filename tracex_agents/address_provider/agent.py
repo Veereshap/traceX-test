@@ -9,7 +9,7 @@ GEMINI_KEY = os.getenv("GOOGLE_API_KEY")
 
 wallet_address_agent = Agent(
     name="wallet_address_provider",
-    model="gemini-2.0-flash",
+    model="gemini-2.5-flash",
     description=(
         "Wallet Address Provider: Generates a new wallet address for a user and provides clear instructions for importing it into MetaMask. "
         "It takes the user's email and case ID as input, creates a wallet address, and outputs a message with the address and step-by-step MetaMask import instructions."

@@ -3,7 +3,8 @@
 import React, { useState, memo, useEffect } from 'react';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
-import { Menu, X } from 'lucide-react';
+import { usePathname } from 'next/navigation';
+import { Menu, X, MessageCircle, LogOut, User, House, BarChart3, FolderOpen } from 'lucide-react';
 import { IconButton } from '@chakra-ui/react';
 import { useChatbot } from '../context/ChatbotContext';
 
@@ -12,12 +13,23 @@ const ConnectButton = dynamic(
     { ssr: false }
 );
 
+// FIX #7/#8: Renamed Case-List -> Cases, added icon per link
+const NAV_LINKS = [
+    { href: "/", label: "Home", icon: House },
+    { href: "/nyayamitra", label: "NyayaMitra", icon: MessageCircle },
+    { href: "/statistics", label: "Statistics", icon: BarChart3 },
+    { href: "/cases", label: "Cases", icon: FolderOpen },
+];
+
 const TopBar = () => {
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
     const { toggleChatbot } = useChatbot();
     const [isWalletConnected, setIsWalletConnected] = useState(false);
     const [userEmail, setUserEmail] = useState("");
     const [showLogout, setShowLogout] = useState(false);
+
+    // FIX: usePathname for active nav state
+    const pathname = usePathname();
 
     // SSR hydration fix: only render auth UI after mount
     const [mounted, setMounted] = useState(false);
@@ -34,17 +46,38 @@ const TopBar = () => {
         return () => window.removeEventListener('storage', syncEmail);
     }, [mounted]);
 
-    const linkStyle =
-        "text-decoration-none text-[1.15rem] hover:text-red-500 transition-colors duration-300 px-4 pb-1 relative font-cinzel";
+    const handleLogout = () => {
+        window.localStorage.removeItem("userEmail");
+        setUserEmail("");
+        setShowLogout(false);
+        window.location.href = '/get-started';
+    };
+
+    // FIX: Helper to check if a nav link is active
+    const isActive = (href: string) => {
+        if (href === "/") return pathname === "/";
+        return pathname.startsWith(href);
+    };
 
     return (
-        <div className="relative bg-gray-100 shadow-md">
+        <div className="relative bg-background/80 border-b border-border shadow-sm backdrop-blur supports-[backdrop-filter]:bg-background/60">
             {/* Mobile TopBar */}
             <div className="flex items-center justify-between px-4 py-2 md:hidden">
                 <Image src="/tracex1.png" alt="CCITR Logo" width={120} height={90} />
-                <button onClick={() => setIsSidebarOpen(true)} aria-label="Open Sidebar">
-                    <Menu size={24} />
-                </button>
+                <div className="flex items-center gap-2">
+                    {/* FIX: Chatbot button -- clear icon + tooltip instead of confusing video */}
+                    <button
+                        onClick={toggleChatbot}
+                        aria-label="Open NyayaMitra Chat"
+                        title="Open NyayaMitra Chat"
+                        className="p-2 hover:bg-accent rounded-md transition-colors text-primary"
+                    >
+                        <MessageCircle size={22} />
+                    </button>
+                    <button onClick={() => setIsSidebarOpen(true)} aria-label="Open Sidebar" className="p-2 hover:bg-accent rounded-md transition-colors">
+                        <Menu size={24} className="text-foreground" />
+                    </button>
+                </div>
             </div>
 
             {/* Sidebar */}
@@ -54,50 +87,62 @@ const TopBar = () => {
             >
                 {/* Overlay */}
                 <div
-                    className="absolute inset-0 bg-black opacity-50"
+                    className="absolute inset-0 bg-black/50 backdrop-blur-sm"
                     onClick={() => setIsSidebarOpen(false)}
                 ></div>
 
                 {/* Sidebar Content */}
-                <div className="relative bg-white w-3/4 max-w-xs h-full shadow-lg flex flex-col">
-                    <div className="flex items-center justify-between p-4">
-                        <Image src="/tracex.png" alt="CID Karnataka Logo" width={60} height={60} />
-                        <button onClick={() => setIsSidebarOpen(false)} aria-label="Close Sidebar">
-                            <X size={24} />
+                <div className="relative bg-card w-3/4 max-w-xs h-full shadow-xl flex flex-col">
+                    <div className="flex items-center justify-between p-6 border-b border-border">
+                        <Image src="/tracex1.png" alt="CCITR Logo" width={100} height={75} />
+                        <button onClick={() => setIsSidebarOpen(false)} aria-label="Close Sidebar" className="p-2 hover:bg-accent rounded-md transition-colors">
+                            <X size={24} className="text-foreground" />
                         </button>
                     </div>
-                    <nav className="flex flex-col space-y-4 px-4">
-                        <a href="/" className={linkStyle}>Home</a>
-                        <a href="/nyayamitra" className={linkStyle}>NyayaMitra</a>
-                        <a href="/statistics" className={linkStyle}>Statistics</a>
-                        <a href="/cases" className={linkStyle}>Case-List</a>
+                    {/* FIX #9/#10: Mobile sidebar now has icons, active bg, and font-semibold on active */}
+                    <nav className="flex flex-col px-4 py-4 space-y-1">
+                        {NAV_LINKS.map((link) => {
+                            const Icon = link.icon;
+                            const active = isActive(link.href);
+                            return (
+                                <a
+                                    key={link.href}
+                                    href={link.href}
+                                    className={`nav-link-icon px-4 py-2.5 rounded-md transition-colors ${
+                                        active
+                                            ? "bg-accent text-accent-foreground font-semibold"
+                                            : "text-foreground/70 hover:bg-accent/50 hover:text-foreground font-medium"
+                                    }`}
+                                >
+                                    <Icon size={18} className={active ? "text-primary" : "text-muted-foreground"} />
+                                    {link.label}
+                                </a>
+                            );
+                        })}
                     </nav>
                     {/* Show email and logout if signed in, else show Get Started */}
                     <div className="px-4 pt-6 pb-2">
                         {mounted && userEmail ? (
                             <div className="flex flex-col gap-2">
-                                <span className="bg-blue-700 px-3 py-1 rounded text-white break-all">{userEmail}</span>
+                                <span className="bg-secondary px-3 py-2 rounded-md text-secondary-foreground break-all text-sm font-medium">{userEmail}</span>
                                 <button
-                                    className="bg-red-600 px-3 py-1 rounded text-white hover:bg-red-700 transition"
-                                    onClick={() => {
-                                        window.localStorage.removeItem("userEmail");
-                                        setUserEmail("");
-                                        window.location.href = '/get-started';
-                                    }}
+                                    className="btn btn-md bg-destructive text-destructive-foreground rounded-md hover:bg-destructive/90 transition-colors font-medium w-full"
+                                    onClick={handleLogout}
                                 >
+                                    <LogOut className="h-4 w-4 mr-2" />
                                     Logout
                                 </button>
                             </div>
                         ) : (
                             <button
-                                className="bg-blue-600 px-4 py-2 rounded text-white w-full hover:bg-blue-700 transition"
+                                className="btn btn-md bg-primary text-primary-foreground w-full rounded-md hover:bg-primary/90 transition-colors font-medium"
                                 onClick={() => window.location.href = '/get-started'}
                             >
                                 Get Started
                             </button>
                         )}
                     </div>
-                    {/* Add ConnectButton at the bottom of the sidebar */}
+                    {/* ConnectButton at the bottom of the sidebar */}
                     <div className="mt-auto px-4 pb-6">
                         <ConnectButton />
                     </div>
@@ -105,69 +150,88 @@ const TopBar = () => {
             </div>
 
             {/* Desktop TopBar */}
-            <div className="hidden md:flex items-end justify-between px-6 py-2">
+            <div className="hidden md:flex items-center justify-between px-8 py-4">
                 {/* Left Section */}
-                <div className="flex items-center gap-4">
-                    <Image src="/tracex1.png" alt="CCITR Logo" width={240} height={180} />
-                    <button onClick={toggleChatbot} aria-label="Open Chat" className="relative w-20 h-20">
-                        {/* Default Video (Always Looping) */}
-                        <video
-                            src="/ai.mp4"
-                            autoPlay
-                            loop
-                            muted
-                            className="absolute inset-0 w-full h-full transition-opacity duration-300 opacity-100 hover:opacity-0"
-                        />
-                        {/* Hover Image */}
-                        <Image
-                            src="/chatbot-robot.png"
-                            alt="Chatbot Hover"
-                            width={40}
-                            height={40}
-                            unoptimized={true}
-                            className="absolute inset-0 w-full h-full transition-opacity duration-300 opacity-0 hover:opacity-100"
-                        />
+                <div className="flex items-center gap-6">
+                    <Image src="/tracex1.png" alt="CCITR Logo" width={200} height={150} className="object-contain" />
+                    {/* Chatbot button */}
+                    <button
+                        onClick={toggleChatbot}
+                        aria-label="Open NyayaMitra Chat"
+                        title="Open NyayaMitra Chat"
+                        className="btn btn-md bg-primary/10 text-primary rounded-lg hover:bg-primary/20 transition-all gap-2 border border-primary/20"
+                    >
+                        <MessageCircle className="h-5 w-5" />
+                        <span className="text-sm font-medium">NyayaMitra</span>
                     </button>
-
-
                 </div>
 
-                {/* Navigation Links */}
-                <nav className="flex items-end h-full">
-                    {/* First Link */}
-                    <div className="flex items-end">
-                        <a href="/" className={linkStyle}>Home</a>
-                    </div>
-
-                    {/* Separator and Other Links */}
-                    {[{ href: "/nyayamitra", label: "NyayaMitra" }, { href: "/statistics", label: "Statistics" }, { href: "/cases", label: "Case-List" }].map((link, index) => (
-                        <div key={index} className="flex items-end">
-                            {/* Separator */}
-                            <span className="hidden md:inline-block text-gray-500 px-4 pb-1 self-center">|</span>
-                            {/* Link */}
-                            <a href={link.href} className={linkStyle}>{link.label}</a>
-                        </div>
-                    ))}
+                {/* Navigation Links -- FIX #8/#10: Icons + font-semibold on active */}
+                <nav className="flex items-center gap-1">
+                    {NAV_LINKS.map((link) => {
+                        const Icon = link.icon;
+                        const active = isActive(link.href);
+                        return (
+                            <a
+                                key={link.href}
+                                href={link.href}
+                                className={`nav-link-icon text-base px-4 py-2 relative group transition-colors duration-200 ${
+                                    active
+                                        ? "text-foreground font-semibold"
+                                        : "text-foreground/60 hover:text-foreground font-medium"
+                                }`}
+                            >
+                                <Icon size={16} className={active ? "text-primary" : "text-muted-foreground group-hover:text-foreground/80"} />
+                                {link.label}
+                                {/* Underline: always visible on active, animates on hover for others */}
+                                <span
+                                    className={`absolute bottom-0 left-0 h-0.5 bg-primary transition-all duration-200 ${
+                                        active ? "w-full" : "w-0 group-hover:w-full"
+                                    }`}
+                                ></span>
+                            </a>
+                        );
+                    })}
                 </nav>
 
                 {/* Right Section */}
-                <div className="flex items-center gap-4">
-                    <Image src="/tracex.png" alt="CID Karnataka Logo" width={80} height={80} />
-                    <div className="ml-4 flex items-center gap-2">
-                        <ConnectButton />
-                        {mounted && userEmail && (
+                <div className="flex items-center gap-3">
+                    <ConnectButton />
+                    {mounted && userEmail && (
+                        <div className="relative">
                             <button
-                                className="bg-blue-700 px-3 py-1 rounded text-white ml-2"
-                                onClick={() => window.location.href = '/get-started'}
+                                className="btn btn-md bg-secondary text-secondary-foreground rounded-md hover:bg-secondary/80 transition-colors font-medium text-sm gap-2 border border-border"
+                                onClick={() => setShowLogout(!showLogout)}
+                                aria-label="Account menu"
                             >
+                                <User className="h-4 w-4" />
                                 {userEmail}
                             </button>
-                        )}
-                    </div>
+                            {showLogout && (
+                                <div className="absolute right-0 top-full mt-1 bg-card border border-border rounded-md shadow-lg py-1 min-w-[140px] z-50">
+                                    <button
+                                        className="w-full px-4 py-2 text-left text-sm text-destructive hover:bg-muted transition-colors flex items-center gap-2"
+                                        onClick={handleLogout}
+                                    >
+                                        <LogOut className="h-4 w-4" />
+                                        Logout
+                                    </button>
+                                </div>
+                            )}
+                        </div>
+                    )}
+                    {!mounted || !userEmail ? (
+                        <button
+                            className="btn btn-md bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition-colors font-medium"
+                            onClick={() => window.location.href = '/get-started'}
+                        >
+                            Get Started
+                        </button>
+                    ) : null}
                 </div>
             </div>
         </div>
     );
 };
 
-export default memo(TopBar);
+export default TopBar;

@@ -15,25 +15,48 @@
 
 @layer base {
   :root {
-        --background: 0 0% 100%;
-        --foreground: 0 0% 3.9%;
+        /* Background & Surface */
+        --background: 210 40% 98%;
+        --foreground: 222 47% 11%;
         --card: 0 0% 100%;
-        --card-foreground: 0 0% 3.9%;
+        --card-foreground: 222 47% 11%;
         --popover: 0 0% 100%;
-        --popover-foreground: 0 0% 3.9%;
-        --primary: 0 0% 9%;
-        --primary-foreground: 0 0% 98%;
-        --secondary: 0 0% 96.1%;
-        --secondary-foreground: 0 0% 9%;
-        --muted: 0 0% 96.1%;
-        --muted-foreground: 0 0% 45.1%;
-        --accent: 0 0% 96.1%;
-        --accent-foreground: 0 0% 9%;
+        --popover-foreground: 222 47% 11%;
+
+        /* Primary = Emerald brand color (CTAs, primary buttons) */
+        --primary: 160 84% 39%;
+        --primary-foreground: 0 0% 100%;
+
+        /* Secondary = Slightly darker neutral (secondary buttons, tags) */
+        --secondary: 210 40% 93%;
+        --secondary-foreground: 222 47% 11%;
+
+        /* Muted = Recessed surfaces (backgrounds, disabled areas) */
+        --muted: 210 40% 96%;
+        --muted-foreground: 215 16% 47%;
+
+        /* Accent = Light emerald tint (hover highlights, active rows) */
+        --accent: 160 84% 95%;
+        --accent-foreground: 160 84% 25%;
+
+        /* Destructive */
         --destructive: 0 84.2% 60.2%;
         --destructive-foreground: 0 0% 98%;
-        --border: 0 0% 89.8%;
-        --input: 0 0% 89.8%;
-        --ring: 0 0% 3.9%;
+
+        /* Semantic status colors */
+        --success: 160 84% 39%;
+        --success-foreground: 0 0% 100%;
+        --warning: 38 92% 50%;
+        --warning-foreground: 38 92% 20%;
+        --info: 217 91% 60%;
+        --info-foreground: 0 0% 100%;
+
+        /* Borders & Inputs */
+        --border: 214 32% 91%;
+        --input: 214 32% 91%;
+        --ring: 160 84% 39%;
+
+        /* Charts */
         --chart-1: 12 76% 61%;
         --chart-2: 173 58% 39%;
         --chart-3: 197 37% 24%;
@@ -42,25 +65,48 @@
         --radius: 0.5rem;
     }
   .dark {
-        --background: 0 0% 3.9%;
-        --foreground: 0 0% 98%;
-        --card: 0 0% 3.9%;
-        --card-foreground: 0 0% 98%;
-        --popover: 0 0% 3.9%;
-        --popover-foreground: 0 0% 98%;
-        --primary: 0 0% 98%;
-        --primary-foreground: 0 0% 9%;
-        --secondary: 0 0% 14.9%;
-        --secondary-foreground: 0 0% 98%;
-        --muted: 0 0% 14.9%;
-        --muted-foreground: 0 0% 63.9%;
-        --accent: 0 0% 14.9%;
-        --accent-foreground: 0 0% 98%;
+        /* Background & Surface */
+        --background: 222 47% 7%;
+        --foreground: 210 40% 98%;
+        --card: 222 47% 10%;
+        --card-foreground: 210 40% 98%;
+        --popover: 222 47% 10%;
+        --popover-foreground: 210 40% 98%;
+
+        /* Primary = Brighter emerald for dark surfaces */
+        --primary: 160 84% 45%;
+        --primary-foreground: 222 47% 7%;
+
+        /* Secondary = Slightly lighter than muted */
+        --secondary: 222 47% 15%;
+        --secondary-foreground: 210 40% 98%;
+
+        /* Muted = Recessed dark surface */
+        --muted: 222 47% 12%;
+        --muted-foreground: 215 20% 65%;
+
+        /* Accent = Dark emerald tint */
+        --accent: 160 60% 15%;
+        --accent-foreground: 160 84% 70%;
+
+        /* Destructive */
         --destructive: 0 62.8% 30.6%;
         --destructive-foreground: 0 0% 98%;
-        --border: 0 0% 14.9%;
-        --input: 0 0% 14.9%;
-        --ring: 0 0% 83.1%;
+
+        /* Semantic status colors */
+        --success: 160 84% 45%;
+        --success-foreground: 222 47% 7%;
+        --warning: 38 92% 50%;
+        --warning-foreground: 38 92% 90%;
+        --info: 217 91% 60%;
+        --info-foreground: 217 91% 95%;
+
+        /* Borders & Inputs */
+        --border: 217 19% 24%;
+        --input: 217 19% 24%;
+        --ring: 160 84% 39%;
+
+        /* Charts */
         --chart-1: 220 70% 50%;
         --chart-2: 160 60% 45%;
         --chart-3: 30 80% 55%;
@@ -78,4 +124,328 @@
   body {
     @apply bg-background text-foreground;
     }
+
+  /* ============================================================
+     FOCUS-VISIBLE: Global accessible focus ring for all
+     interactive elements. Keyboard users see emerald ring;
+     mouse users see nothing.
+     ============================================================ */
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [role="button"]:focus-visible {
+    @apply outline-none ring-2 ring-ring/50 ring-offset-2 ring-offset-background;
+  }
+}
+
+/* ============================================================
+   BUTTON UTILITIES: Consistent button sizes and states.
+   Use alongside Tailwind bg-primary/bg-secondary/bg-accent.
+   ============================================================ */
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center rounded-md font-medium
+           transition-colors duration-150
+           disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-sm {
+    @apply h-8 px-3 text-xs;
+  }
+  .btn-md {
+    @apply h-9 px-4 text-sm;
+  }
+  .btn-lg {
+    @apply h-10 px-6 text-sm;
+  }
+}
+
+/* ============================================================
+   TABLE STRIPING: Alternating row backgrounds for readability.
+   Apply .table-striped on a <table> or parent wrapper.
+   ============================================================ */
+@layer components {
+  .table-striped tbody tr:nth-child(odd) {
+    background-color: hsl(var(--muted) / 0.3);
+  }
+  .table-striped tbody tr:hover {
+    background-color: hsl(var(--accent));
+  }
+}
+
+/* ============================================================
+   CUSTOM SCROLLBAR: Thin emerald scrollbar replacing browser
+   default. Works in Webkit (Chrome/Edge/Safari) and Firefox.
+   ============================================================ */
+:root {
+  scrollbar-color: hsl(160 84% 39% / 0.4) transparent;
+  scrollbar-width: thin;
+}
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: hsl(160 84% 39% / 0.35);
+  border-radius: 9999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background-color: hsl(160 84% 39% / 0.6);
+}
+.dark *::-webkit-scrollbar-thumb {
+  background-color: hsl(160 84% 45% / 0.3);
+}
+.dark *::-webkit-scrollbar-thumb:hover {
+  background-color: hsl(160 84% 45% / 0.55);
+}
+
+/* ============================================================
+   SKELETON LOADING PULSE: Animated placeholder for data
+   fetching states. Apply .skeleton on a <div>.
+   ============================================================ */
+@keyframes skeleton-pulse {
+  0%, 100% { opacity: 0.4; }
+  50%      { opacity: 0.8; }
+}
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    hsl(var(--muted)) 25%,
+    hsl(var(--muted) / 0.5) 50%,
+    hsl(var(--muted)) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-pulse 1.8s ease-in-out infinite;
+  border-radius: 0.375rem;
+}
+
+/* ============================================================
+   PAGE FADE TRANSITION: Wrap route content in .page-fade for
+   a smooth enter animation on navigation.
+   ============================================================ */
+@keyframes page-fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.page-fade {
+  animation: page-fade-in 0.35s ease-out;
+}
+
+/* ============================================================
+   SCROLL-DOWN CHEVRON: Bouncing arrow between hero and
+   slideshow. Apply .scroll-chevron on the container.
+   ============================================================ */
+@keyframes bounce-gentle {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(6px); }
+}
+.scroll-chevron {
+  animation: bounce-gentle 2s ease-in-out infinite;
+}
+
+/* ============================================================
+   COUNT-UP HELPER: .count-reveal fades in + slides up when
+   a number enters view. Pair with IntersectionObserver in JS.
+   ============================================================ */
+@keyframes count-reveal {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.count-reveal {
+  animation: count-reveal 0.6s ease-out forwards;
+}
+
+/* ============================================================
+   SECTION HEADING: Styled heading with emerald underline
+   accent. Use .section-heading on an <h2>.
+   ============================================================ */
+@layer components {
+  .section-heading {
+    @apply text-2xl md:text-3xl font-bold text-foreground text-center;
+    position: relative;
+    padding-bottom: 0.75rem;
+  }
+  .section-heading::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    border-radius: 9999px;
+    background-color: hsl(var(--primary));
+  }
+}
+
+/* ============================================================
+   FOOTER STYLES: Minimal footer at bottom of home page.
+   ============================================================ */
+@layer components {
+  .site-footer {
+    @apply border-t border-border bg-muted/40 py-10 px-8;
+  }
+  .site-footer a {
+    @apply text-muted-foreground hover:text-foreground transition-colors duration-200;
+  }
+}
+
+/* ============================================================
+   NAV ICON ALIGNMENT: Keeps lucide icon + label aligned in
+   nav links. Use .nav-link-icon on the <a>.
+   ============================================================ */
+@layer components {
+  .nav-link-icon {
+    @apply inline-flex items-center gap-1.5;
+  }
+}
+
+/* ============================================================
+   DARK MODE FIX: Chakra UI <Select> dropdown <option> elements
+   Native <option> elements don't respond to Chakra/Tailwind 
+   dark mode classes. We must style them explicitly.
+   This fixes ALL dropdowns across the entire app.
+   ============================================================ */
+
+/* Light mode: ensure options are readable */
+select option {
+  background-color: hsl(var(--card));
+  color: hsl(var(--card-foreground));
+}
+
+/* Dark mode: force dark background + light text on native options */
+.dark select option {
+  background-color: hsl(222, 47%, 10%);
+  color: hsl(210, 40%, 98%);
+}
+
+/* Also target the Chakra select wrapper for consistency */
+.dark .chakra-select {
+  background-color: hsl(var(--card));
+  color: hsl(var(--card-foreground));
+  border-color: hsl(var(--border));
+}
+
+/* ============================================================
+   DARK MODE FIX: Chakra UI Modal/ModalContent
+   ============================================================ */
+.dark .chakra-modal__content {
+  background-color: hsl(222, 47%, 10%) !important;
+  color: hsl(210, 40%, 98%) !important;
+}
+
+.dark .chakra-modal__header {
+  color: hsl(210, 40%, 98%) !important;
+}
+
+.dark .chakra-modal__body {
+  color: hsl(210, 40%, 98%) !important;
+}
+
+.dark .chakra-modal__footer {
+  background-color: hsl(222, 47%, 10%) !important;
+}
+
+/* Chakra FormLabel in dark mode */
+.dark .chakra-form__label {
+  color: hsl(210, 40%, 98%) !important;
+}
+
+/* Chakra Input/Textarea/Select in modals - dark mode */
+.dark .chakra-input,
+.dark .chakra-textarea,
+.dark .chakra-select {
+  background-color: hsl(222, 47%, 12%) !important;
+  color: hsl(210, 40%, 98%) !important;
+  border-color: hsl(217, 19%, 24%) !important;
+}
+
+.dark .chakra-input::placeholder,
+.dark .chakra-textarea::placeholder {
+  color: hsl(215, 20%, 65%) !important;
+}
+
+/* Chakra ghost button in dark mode */
+.dark .chakra-button[data-variant="ghost"] {
+  color: hsl(210, 40%, 98%);
+}
+
+.dark .chakra-button[data-variant="ghost"]:hover {
+  background-color: hsl(222, 47%, 15%);
+}
+
+/* ============================================================
+   DARK MODE FIX: Chakra Alert component
+   ============================================================ */
+.dark .chakra-alert {
+  background-color: hsl(222, 47%, 12%) !important;
+  color: hsl(210, 40%, 98%) !important;
+}
+
+/* ============================================================
+   DARK MODE FIX: Chakra Table (cases/page.tsx)
+   ============================================================ */
+.dark .chakra-table {
+  color: hsl(210, 40%, 98%);
+}
+
+.dark .chakra-table thead {
+  background-color: hsl(222, 47%, 12%);
+}
+
+.dark .chakra-table th {
+  color: hsl(210, 40%, 98%) !important;
+  border-color: hsl(217, 19%, 24%) !important;
+}
+
+.dark .chakra-table td {
+  border-color: hsl(217, 19%, 24%) !important;
+}
+
+/* ============================================================
+   DARK MODE FIX: Chakra Spinner
+   ============================================================ */
+.dark .chakra-spinner {
+  color: hsl(210, 40%, 98%);
+}
+
+/* ============================================================
+   DARK MODE FIX: Chakra Divider
+   ============================================================ */
+.dark .chakra-divider {
+  border-color: hsl(217, 19%, 24%) !important;
+}
+
+/* ============================================================
+   DARK MODE FIX: Chakra Tabs (statistics page)
+   ============================================================ */
+.dark .chakra-tabs__tab {
+  color: hsl(215, 20%, 65%);
+}
+
+.dark .chakra-tabs__tab[aria-selected="true"] {
+  color: hsl(210, 40%, 98%);
+  border-color: hsl(160, 84%, 39%);
+}
+
+.dark .chakra-tabs__tablist {
+  border-color: hsl(217, 19%, 24%);
+}
+
+/* ============================================================
+   DARK MODE FIX: Google Translate widget dropdown
+   ============================================================ */
+.dark .goog-te-combo {
+  background-color: hsl(222, 47%, 10%) !important;
+  color: hsl(210, 40%, 98%) !important;
+  border-color: hsl(217, 19%, 24%) !important;
+}
+
+.dark .goog-te-combo option {
+  background-color: hsl(222, 47%, 10%);
+  color: hsl(210, 40%, 98%);
 }
